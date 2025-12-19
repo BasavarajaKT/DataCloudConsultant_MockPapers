@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce Data Cloud Mock Exam - All 60 Questions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header p { font-size: 16px; opacity: 0.95; }
+        .mode-selector {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            padding: 50px 30px;
+            background: #f8f9fa;
+        }
+        .mode-card {
+            flex: 1;
+            max-width: 350px;
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .mode-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .mode-card.selected {
+            border-color: #667eea;
+            background: #f0f2ff;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
+        }
+        .mode-icon { font-size: 72px; margin-bottom: 20px; }
+        .mode-title { font-size: 26px; font-weight: 700; color: #2d3748; margin-bottom: 15px; }
+        .mode-description { color: #6c757d; font-size: 15px; line-height: 1.7; }
+        .start-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 0 auto 40px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        .start-btn:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .start-btn:disabled {
+            background: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .hidden { display: none !important; }
+        .exam-info {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .info-item { display: flex; align-items: center; gap: 8px; }
+        .info-label { font-weight: 600; color: #495057; }
+        .info-value { color: #667eea; font-weight: 700; }
+        .timer {
+            font-size: 28px;
+            font-weight: 700;
+            color: #28a745;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 8px;
+            border: 3px solid #28a745;
+            font-family: 'Courier New', monospace;
+        }
+        .timer.warning { color: #ffc107; border-color: #ffc107; }
+        .timer.danger { color: #dc3545; border-color: #dc3545; animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .mode-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .mode-badge.practice { background: #d1ecf1; color: #0c5460; }
+        .mode-badge.exam { background: #f8d7da; color: #721c24; }
+        .progress-bar { height: 8px; background: #e9ecef; overflow: hidden; }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+        .content { padding: 30px; }
+        .question-card {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        .question-card.answered { border-color: #667eea; background: #f8f9ff; }
+        .question-header { display: flex; gap: 15px; margin-bottom: 20px; }
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .question-text {
+            font-size: 16px;
+            color: #2d3748;
+            line-height: 1.8;
+            flex: 1;
+        }
+        .options { margin: 20px 0; }
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            gap: 12px;
+        }
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+            transform: translateX(5px);
+        }
+        .option input { width: 20px; height: 20px; cursor: pointer; accent-color: #667eea; margin-top: 2px; }
+        .option label { cursor: pointer; flex: 1; font-size: 15px; line-height: 1.6; }
+        .option.correct { background: #d4edda; border-color: #28a745; }
+        .option.incorrect { background: #f8d7da; border-color: #dc3545; }
+        .option.correct-answer { background: #d1ecf1; border-color: #17a2b8; }
+        .explanation {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .explanation.show { display: block; }
+        .explanation-title { font-weight: 700; color: #856404; margin-bottom: 10px; font-size: 16px; }
+        .explanation-text { color: #856404; line-height: 1.7; }
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .submit-btn:hover { background: #218838; transform: translateY(-2px); }
+        .results { padding: 40px; text-align: center; }
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+        }
+        .score-circle.pass { background: linear-gradient(135deg, #28a745, #20c997); }
+        .score-circle.fail { background: linear-gradient(135deg, #dc3545, #fd7e14); }
+        .score-label { font-size: 18px; margin-top: 10px; }
+        .results h2 { color: #2d3748; margin-bottom: 20px; font-size: 32px; }
+        .results-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .results-details p { margin: 12px 0; font-size: 17px; color: #495057; }
+        .button-group { display: flex; gap: 15px; justify-content: center; margin-top: 25px; }
+        .restart-btn, .review-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .review-btn { background: #17a2b8; }
+        .restart-btn:hover, .review-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+        @media (max-width: 768px) {
+            .mode-selector { flex-direction: column; padding: 30px 20px; }
+            .mode-card { max-width: 100%; }
+            .exam-info { flex-direction: column; align-items: flex-start; }
+            .button-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Salesforce Certified Data Cloud Consultant</h1>
+            <p>Complete Mock Exam - 60 Questions</p>
+        </div>
+        
+        <div id="modeSelection">
+            <div class="mode-selector">
+                <div class="mode-card" id="practiceCard" onclick="selectMode('practice')">
+                    <div class="mode-icon">📚</div>
+                    <div class="mode-title">Practice Mode</div>
+                    <div class="mode-description">
+                        Learn as you go! Get instant feedback with answers and explanations after each question.
+                    </div>
+                </div>
+                
+                <div class="mode-card" id="examCard" onclick="selectMode('exam')">
+                    <div class="mode-icon">⏱️</div>
+                    <div class="mode-title">Exam Mode</div>
+                    <div class="mode-description">
+                        Simulate the real exam! 105-minute timer. Results shown only after submission.
+                    </div>
+                </div>
+            </div>
+            <button class="start-btn" id="startBtn" onclick="startExam()" disabled>
+                ← Select a mode above to begin
+            </button>
+        </div>
+        
+        <div id="examScreen" class="hidden">
+            <div class="exam-info">
+                <div class="info-item">
+                    <span class="mode-badge" id="modeBadge"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Questions:</span>
+                    <span class="info-value">60</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Answered:</span>
+                    <span class="info-value" id="answeredCount">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Progress:</span>
+                    <span class="info-value" id="progressPercent">0%</span>
+                </div>
+                <div class="info-item hidden" id="timerContainer">
+                    <div class="timer" id="timer">105:00</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <div class="content" id="examContent"></div>
+        </div>
+        
+        <div class="results hidden" id="results">
+            <div class="score-circle" id="scoreCircle">
+                <div><span id="finalScore">0</span>%</div>
+                <div class="score-label">SCORE</div>
+            </div>
+            <h2 id="resultTitle">Exam Complete!</h2>
+            <div class="results-details">
+                <p><strong>Correct:</strong> <span id="correctCount">0</span> / 60</p>
+                <p><strong>Incorrect:</strong> <span id="incorrectCount">0</span></p>
+                <p><strong>Passing Score:</strong> 65% (39/60)</p>
+                <p id="timeUsed" class="hidden"><strong>Time Used:</strong> <span id="timeUsedValue"></span></p>
+                <p id="passFailMessage"></p>
+            </div>
+            <div class="button-group">
+                <button class="review-btn" onclick="reviewAnswers()">📝 Review Answers</button>
+                <button class="restart-btn" onclick="restartExam()">🔄 Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var questions = [
+            {
+                number: 2,
+                question: "A client wants to bring in loyalty data from a custom object in Salesforce CRM that contains a point balance for accrued hotel points and airline points within the same record. The client wants to split these point systems into two separate records for better tracking and processing.",
+                options: [
+                    "Clone the data source object.",
+                    "Create a data kit from the data lake object and deploy it to the same Data Cloud org.",
+                    "Use batch transforms to create a second data lake object.",
+                    "Create a junction object in Salesforce CRM and modify the ingestion strategy.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "Using batch transforms allows you to create a second data lake object from the original data source. This is the correct approach when you need to split data from a single source into multiple objects for better organization. Batch transforms can manipulate and restructure data during the transformation process."
+            },
+            {
+                number: 3,
+                question: "A customer is concerned that the consolidation rate displayed in the identity resolution is quite low compared to their initial estimations.",
+                options: [
+                    "Change reconciliation rules to Most Occurring.",
+                    "Include additional attributes to the existing matching rules.",
+                    "Increase the number of matching rules.",
+                    "Reduce the number of matching rules.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "Increasing the number of matching rules helps improve consolidation rates by providing more criteria for matching records together. More matching rules create additional opportunities to identify and link related records, which increases the overall consolidation rate."
+            },
+            {
+                number: 4,
+                question: "Data Cloud receives a nightly file of all ecommerce transactions from the previous day. Several segments and activations depend upon calculated insights from the updated data in order to maintain accuracy in the customer's scheduled campaign messages.",
+                options: [
+                    "Set a refresh schedule for the calculated insights to occur every hour.",
+                    "Ensure the segments are set to Rapid Publish and set to refresh every hour.",
+                    "Use flow to trigger a change data event on the ecommerce data to refresh calculated insights and segments before the activations are scheduled to run.",
+                    "Ensure the activations are set to Incremental activation and automatically publish every hour.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "Using flow to trigger a change data event ensures that calculated insights and segments are refreshed at the right time - after the data is loaded but before activations run. This creates a coordinated workflow that maintains data accuracy and timing. It's the most reliable approach for ensuring data readiness for scheduled activations."
+            },
+            {
+                number: 5,
+                question: "A customer requests that their personal data be deleted.",
+                options: [
+                    "Use Profile Explorer to delete the customer data from Data Cloud.",
+                    "Use Connect API to request deletion of the customer's information.",
+                    "Use a streaming API call to delete the customer's information.",
+                    "Use the Data Rights Subject Request tool to request deletion of the customer's information.",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "The Data Rights Subject Request tool is specifically designed to handle GDPR and privacy compliance requests, including data deletion requests. It's the proper and compliant way to process customer requests for data deletion in Data Cloud, ensuring all related data is properly removed."
+            },
+            {
+                number: 6,
+                question: "A Data Cloud consultant is evaluating the initial phase of the Data Cloud lifecycle for a company.",
+                options: [
+                    "Analyze and logically partition the data into data spaces.",
+                    "Migrate the existing data into the Customer 360 Data Model.",
+                    "Identify use cases and the required data sources and data quality.",
+                    "Use calculated insights to determine the benefits of Data Cloud for this company.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "The initial phase of the Data Cloud lifecycle focuses on discovery and planning. Identifying use cases and understanding what data sources are needed, along with assessing data quality, is essential before any technical implementation begins. This foundational work guides all subsequent decisions."
+            },
+            {
+                number: 1,
+                question: "If a data source does not have a field that can be designated as a primary key, what should the consultant do?",
+                options: [
+                    "Remove duplicates from the data source and then select a primary key.",
+                    "Create a composite key by combining two or more source fields through a formula field.",
+                    "Use the default primary key recommended by Data Cloud.",
+                    "Select a field as a primary key and then add a key qualifier.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "When a data source lacks a natural primary key, creating a composite key by combining multiple fields is the best approach. This ensures each record has a unique identifier by leveraging multiple attributes together. A composite key can be created using a formula field that concatenates relevant fields."
+            },
+            {
+                number: 7,
+                question: "A Data Cloud consultant tries to save a new 1-to-1 relationship between the Account DMO and Contact Point Address DMO but gets an error.",
+                options: [
+                    "Make sure the total account records are high enough for identity resolution.",
+                    "Map additional fields to the Contact Point Address DMO.",
+                    "Change the cardinality to many-to-one to accommodate multiple contacts per account.",
+                    "Map Account to Contact Point Email and Contact Point Phone also.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "When creating a relationship between DMOs, all required fields must be properly mapped. The error likely indicates that additional fields need to be mapped to the Contact Point Address DMO to complete the relationship definition. Ensuring all necessary field mappings are in place resolves this type of error."
+            },
+            {
+                number: 8,
+                question: "Cumulus Financial offers both business and personal loans. Records in the Contact DLO can be useful for both groups since individual customers may have both business and personal loans. However, for legal reasons, the two groups must be kept separate.",
+                options: [
+                    "Duplicate the Individual DMO.",
+                    "Duplicate the Contact DLO.",
+                    "Create two identity resolution rules in the same data space.",
+                    "Use two data spaces.",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "Using two separate data spaces is the correct approach when data must be legally segregated. Data spaces provide complete isolation between different sets of data, ensuring that business and personal loan data remain separate while still allowing the same source data to be used in both contexts."
+            },
+            {
+                number: 9,
+                question: "A company wants to include certain personalized fields in an email by including related attributes during the activation in Data Cloud. It notices that some values, such as purchased product names, do not have consistent casing in Marketing Cloud Engagement. For example, purchased product names are as follows: Jacket, jacket, shoes, SHOES. The company wants to normalize all names to proper case and replace any null values with a default value.",
+                options: [
+                    "Create a streaming insight with a data action.",
+                    "Use formula fields when ingesting at the data stream level.",
+                    "Create one batch transform per data stream.",
+                    "Create one batch data transform that creates a new DLO.",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "Creating a batch data transform that creates a new Data Lake Object (DLO) is the best approach for normalizing data. This allows you to apply transformations (like case normalization and default value replacement) consistently across all records and create a clean, standardized dataset that can be used for activations."
+            },
+            {
+                number: 10,
+                question: "A consultant wants to make sure address details from customer orders are selected as best values to save to the unified profile.",
+                options: [
+                    "Select the address details on the Contact Point Address. Change the reconciliation rules for the specific address attributes to Source Priority and move the Individual DMO to the bottom.",
+                    "Use the default reconciliation rules for Contact Point Address.",
+                    "Change the default reconciliation rules for Individual to Source Priority.",
+                    "Select the address details on the Contact Point Address. Change the reconciliation rules for the specific address attributes to Source Priority and move the Order DMO to the top.",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "To prioritize address details from orders, you need to configure the reconciliation rules for the Contact Point Address attributes to use Source Priority and ensure the Order DMO is at the top of the priority list. This tells the system to prefer address information from the Order source when building the unified profile."
+            },
+            {
+                number: 11,
+                question: "A customer wants to create segments of users based on their Customer Lifetime Value. However, the source data that will be brought into Data Cloud does not include that key performance indicator (KPI).",
+                options: [
+                    "Ingest Data > Map Data to Data Model > Create Calculated Insight > Use in Segmentation",
+                    "Create Calculated Insight > Ingest Data > Map Data to Data Model > Use in Segmentation",
+                    "Ingest Data > Create Calculated Insight > Map Data to Data Model > Use in Segmentation",
+                    "Create Calculated Insight > Map Data to Data Model > Ingest Data > Use in Segmentation",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "The correct sequence is to first ingest the raw data, then map it to the data model (so the data is properly structured), then create a calculated insight to derive the Customer Lifetime Value KPI, and finally use that insight in segmentation. Each step depends on the previous one being completed."
+            },
+            {
+                number: 12,
+                question: "A user has built a segment in Data Cloud and is in the process of creating an activation. When selecting related attributes, they cannot find a specific set of attributes they know to be related to the Individual.",
+                options: [
+                    "Activations can only include 1-to-1 attributes.",
+                    "The desired attributes reside on different related paths.",
+                    "The segment is not segmenting on profile data.",
+                    "The attributes are being used in another activation.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "When attributes cannot be found during activation, it's typically because they reside on a different related path in the data model. Data Cloud allows you to select attributes along a specific relationship path, and if the desired attributes are on a different path, you would need to select that alternate path to access them."
+            },
+            {
+                number: 13,
+                question: "A segment fails to refresh with the error 'Segment references too many data lake objects (DLOs)'.",
+                options: [
+                    "Space out the segments schedules to reduce DLO load.",
+                    "Use calculated insights in order to reduce the complexity of the segmentation query.",
+                    "Split the segment into smaller segments.",
+                    "Refine segmentation criteria to limit up to five custom data model objects (DMOs).",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Using calculated insights is the best solution because it pre-processes complex data relationships and reduces the number of DLOs that need to be queried during segment evaluation. By computing values in advance through calculated insights, you can simplify the segment query and stay within the DLO reference limits."
+            },
+            {
+                number: 15,
+                question: "A consultant needs to publish segment data to the Audience DMO that can be retrieved using the Query APIs.",
+                options: [
+                    "External Activation Target",
+                    "Marketing Cloud Personalization",
+                    "Marketing Cloud",
+                    "Data Cloud",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "Data Cloud is the correct activation target when you want to publish segment data to the Audience DMO for retrieval via Query APIs. This keeps the data within Data Cloud and makes it accessible programmatically through the API, which is useful for custom integrations."
+            },
+            {
+                number: 16,
+                question: "Where is value suggestion for attributes in segmentation enabled when creating the DMO?",
+                options: [
+                    "Data Stream Setup",
+                    "Segment Setup",
+                    "DMO Properties tab",
+                    "Data Transformation",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "Value suggestion for attributes is configured in the DMO Properties tab when setting up the data model object. This is where you define various properties of the DMO, including which attributes should have value suggestion enabled to help users during segmentation."
+            },
+            {
+                number: 17,
+                question: "Northern Trail Outfitters uploads new customer data to an Amazon S3 Bucket on a daily basis to be ingested in Data Cloud. Based on this, a calculated insight is created that shows the total spend per customer in the last 30 days.",
+                options: [
+                    "Refresh Data Stream > Identity Resolution > Calculated Insight",
+                    "Identity Resolution > Refresh Data Stream > Calculated Insight",
+                    "Calculated Insight > Refresh Data Stream > Identity Resolution",
+                    "Refresh Data Stream > Calculated Insight > Identity Resolution",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "The correct sequence is: First, refresh the data stream to bring in the new data from S3. Then, run identity resolution to match and unify the records. Finally, recalculate the insight based on the newly unified and updated data. Each step must complete before the next can properly execute."
+            },
+            {
+                number: 18,
+                question: "Cumulus Financial wants to create a segment of individuals based on transaction history data. This data has been mapped in the data model and is accessible via multiple container paths for segmentation.",
+                options: [
+                    "Alternate container paths will be suggested before the segment is published.",
+                    "The resulting segment may be smaller or larger than expected.",
+                    "Data Cloud segmentation will automatically select the optimal container path.",
+                    "The resulting segment will not be generated.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "When multiple container paths exist for accessing the same data, the choice of path can significantly impact the segment results. Different paths may include or exclude certain records based on the relationships traversed, potentially making the segment larger or smaller than expected. It's important to carefully select the appropriate container path for your use case."
+            },
+            {
+                number: 19,
+                question: "What does the Source Sequence reconciliation rule do in identity resolution?",
+                options: [
+                    "Identifies which individual records should be merged into a unified profile by setting a priority for specific data sources",
+                    "Sets the priority of specific data sources when building attributes in a unified profile, such as a first or last name",
+                    "Identifies which data sources should be used in the process of reconciliation by prioritizing the most recently updated data source",
+                    "Includes data from sources where the data is most frequently occurring",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "The Source Sequence reconciliation rule determines which data source should be given priority when populating attributes in the unified profile. For example, if you have first name data from multiple sources, Source Sequence tells the system which source's value to use. It's about prioritizing attribute values, not about which records to merge."
+            },
+            {
+                number: 20,
+                question: "Cumulus Financial needs to create a composite key on an incoming data source that combines the fields Customer Region and Customer Identifier.",
+                options: [
+                    "COMBINE",
+                    "COALESCE",
+                    "CONCAT",
+                    "CAST",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "CONCAT is the formula function used to create composite keys by combining multiple fields into a single string. It concatenates text values from different fields, which is exactly what's needed to combine Customer Region and Customer Identifier into a unique composite key."
+            },
+            {
+                number: 21,
+                question: "A consultant is integrating an Amazon S3 activated campaign with the customer's destination system.",
+                options: [
+                    "The .json file",
+                    "The .txt file",
+                    "The .zip file",
+                    "The .csv file",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "When activating to Amazon S3, the .json file contains the metadata about the segment, including information about who activated it, when it was activated, and what the segment contains. This metadata is essential for the destination system to process and understand the segment data correctly."
+            },
+            {
+                number: 22,
+                question: "Which functionality does Data Cloud offer to improve customer support interactions when a customer is working with an agent?",
+                options: [
+                    "Predictive troubleshooting",
+                    "Enhanced reporting tools",
+                    "Real-time data integration",
+                    "Automated customer service replies",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Predictive troubleshooting is a Data Cloud feature that helps agents anticipate customer issues and provide proactive support. By analyzing customer data and patterns, it can suggest potential problems and solutions, improving the quality and efficiency of customer support interactions."
+            },
+            {
+                number: 23,
+                question: "Which two common use cases can be addressed with Data Cloud?",
+                options: [
+                    "Govern enterprise data lifecycle through a centralized set of policies and processes.",
+                    "Safeguard critical business data by serving as a centralized system for backup and disaster recovery.",
+                    "Harmonize data from multiple sources with a standardized and extendable data model.",
+                    "Understand and act upon customer data to drive more relevant experiences.",
+                ],
+                correctAnswer: [2, 3],
+                multipleChoice: true,
+                explanation: "Data Cloud's primary use cases are: (C) Harmonizing data from multiple sources using a standardized data model (the Customer 360 data model) and (D) Understanding and acting on customer data to create personalized experiences through segmentation and activation. These are core capabilities that Data Cloud is specifically designed to provide."
+            },
+            {
+                number: 24,
+                question: "Which statement is true related to batch ingestions from Salesforce CRM?",
+                options: [
+                    "When a column is added or removed, the CRM connector performs a full refresh.",
+                    "The CRM connector performs an incremental refresh when 600K or more deletion records are detected.",
+                    "The CRM connector's synchronization times can be customized to up to 15-minute intervals.",
+                    "CRM data cannot be manually refreshed and must wait for the next scheduled synchronization.",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "When schema changes occur (such as adding or removing a column), the Salesforce CRM connector performs a full refresh to ensure data consistency. This is necessary because structural changes to the data require re-processing of all records to maintain proper mapping and data integrity."
+            },
+            {
+                number: 25,
+                question: "A Data Cloud consultant is in the process of setting up data streams for a new service-based data source.",
+                options: [
+                    "Escalation Date",
+                    "Creation Date",
+                    "Resolution Date",
+                    "Last Modified Date",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Creation Date is the recommended field to associate with the Event Time when ingesting Case data. The Event Time field should represent when the event actually occurred, and for case records, this is when the case was created. This provides proper temporal ordering of the data."
+            },
+            {
+                number: 26,
+                question: "When performing segmentation or activation, which time zone is used to publish and refresh data?",
+                options: [
+                    "Time zone set by the Salesforce Data Cloud org",
+                    "Time zone of the user creating the activity",
+                    "Time zone specified on the activity at the time of creation",
+                    "Time zone of the Data Cloud admin user",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Data Cloud uses the time zone configured for the Salesforce Data Cloud org for all scheduling operations, including segment refreshes and activation publishing. This ensures consistency across all time-based operations within the org."
+            },
+            {
+                number: 27,
+                question: "A consultant has an activation that is set to publish every 12 hours, but has discovered that updates to the data prior to activation are delayed by up to 24 hours.",
+                options: [
+                    "Review data transformations to ensure they're run after calculated insights.",
+                    "Review segments to ensure they're refreshed after the data is ingested.",
+                    "Review calculated insights to make sure they're run after the segments are refreshed.",
+                    "Review calculated insights to make sure they're run before segments are refreshed.",
+                ],
+                correctAnswer: [1, 3],
+                multipleChoice: true,
+                explanation: "To ensure data is ready for activation, two things must happen: (B) Segments need to be refreshed after new data is ingested so they include the latest data, and (D) Calculated insights need to run before segments are refreshed so the segments can use the latest calculated values. This ensures proper sequencing of the data pipeline."
+            },
+            {
+                number: 28,
+                question: "Cumulus Financial uses Data Cloud to segment banking customers and activate them for direct mail via a Cloud File Storage activation. The company also wants to analyze individuals who have been in the segment within the last 2 years.",
+                options: [
+                    "Segment exclusion",
+                    "Calculated insights",
+                    "Segment membership data model object",
+                    "Nested segments",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "The Segment membership data model object tracks historical segment membership over time. It stores records of which individuals were in which segments and when, making it perfect for analyzing segment membership history over the past 2 years."
+            },
+            {
+                number: 29,
+                question: "Northern Trail Outfitters uses B2C Commerce and is exploring implementing Data Cloud to get a unified view of its customers and all their order transactions.",
+                options: [
+                    "The B2C Commerce Order Bundle ingests 12 months of historical data.",
+                    "The B2C Commerce Order Bundle ingests 6 months of historical data.",
+                    "The B2C Commerce Order Bundle does not ingest any historical data and only ingests new orders from that point on.",
+                    "The B2C Commerce Order Bundle ingests 30 days of historical data.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "The B2C Commerce Order Bundle does not include historical data ingestion. It only begins ingesting orders from the point of activation forward. If historical order data is needed, it must be ingested through other means, such as importing historical data files."
+            },
+            {
+                number: 30,
+                question: "When creating a segment on an individual, what is the result of using two separate containers linked by an AND as shown below?\n\nGoodsProduct | Count | At Least | 1\nColor | Is Equal To | red\nAND\nGoodsProduct | Count | At Least | 1\nPrimaryProductCategory | Is Equal To | shoes",
+                options: [
+                    "Individuals who made a purchase of at least one 'red shoes' and nothing else",
+                    "Individuals who purchased at least one of any 'red' product or purchased at least one pair of 'shoes'",
+                    "Individuals who purchased at least one of any 'red' product and also purchased at least one pair of 'shoes'",
+                    "Individuals who purchased at least one 'red shoes' as a single line item in a purchase",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "When using two separate containers connected by AND, each container evaluates independently. The first container finds individuals who purchased at least one red product. The second finds individuals who purchased at least one pair of shoes. The AND combines them, resulting in individuals who meet both criteria - they purchased at least one red product AND at least one pair of shoes (but not necessarily red shoes)."
+            },
+            {
+                number: 31,
+                question: "A customer is trying to activate data from Data Cloud to an Amazon S3 Cloud File Storage Bucket.",
+                options: [
+                    "Use an S3 Access Key and Secret Key.",
+                    "Use an S3 Encrypted Username and Password.",
+                    "Use a JWT Token generated on S3.",
+                    "Use an S3 Private Key Certificate.",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Amazon S3 uses Access Key and Secret Key for authentication. These credentials are generated in AWS IAM and allow Data Cloud to securely write files to the S3 bucket. This is the standard authentication method for S3 integrations."
+            },
+            {
+                number: 32,
+                question: "Northern Trail Outfitters asks its consultant to extract the runner profiles and activity logs from its Track My Run mobile app and load them into Data Cloud. The marketing department wants to use this additional data to understand if customers that run are more likely to open emails and make online purchases. The mobile app is owned by the company's IT team.",
+                options: [
+                    "Use streaming ingestion to first load the last 90 days of data, and also subsequently use streaming ingestion to synchronize future data as it becomes available.",
+                    "Use bulk ingestion to first load the last 90 days of data, and then use streaming ingestion to synchronize future data as it becomes available.",
+                    "Use streaming ingestion to first load the last 90 days of data, and then use bulk ingestion to synchronize future data as it becomes available.",
+                    "Use bulk ingestion to first load the last 90 days of data, and also subsequently use bulk ingestion to synchronize future data as it becomes available.",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Streaming ingestion is the best approach for both historical and ongoing data from a mobile app. It can handle the initial load of the last 90 days and then continuously capture new activity as it happens in real-time. This provides the most up-to-date view of customer activity and is ideal for mobile app data that is generated continuously."
+            },
+            {
+                number: 33,
+                question: "Northern Trail Outfitters (NTO) is configuring an identity resolution ruleset based on Fuzzy Name and Normalized Email.",
+                options: [
+                    "Include Contact Point Email object as Active field as a match rule.",
+                    "Ensure Marketing Cloud is prioritized as the first data source in the Source Priority reconciliation rule.",
+                    "Set the default reconciliation rule to Last Updated.",
+                    "Use the source priority order in activations to make sure a contact point from the desired source is delivered to the activation target.",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "To ensure the best email address is activated, you should use the source priority order in activations. This allows you to specify which source's contact point should be used when multiple sources have email addresses for the same individual, ensuring Marketing Cloud's email address is prioritized in the activation."
+            },
+            {
+                number: 34,
+                question: "A finance company that uses Data Cloud wants to simplify how its users can view all the various channels a customer engages with.",
+                options: [
+                    "Use Data Cloud to connect with analytic tools, like Tableau.",
+                    "Use calculated insights to determine when and how to engage with various customers.",
+                    "Create segments based on the ingested data and insights to activate in Marketing Cloud.",
+                    "Use Data Cloud to ingest data from various available data sources.",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "To get a unified view of all customer engagement channels, you first need to ingest data from all the various data sources into Data Cloud. Once the data is centralized in Data Cloud, it can be harmonized and used to create a complete picture of customer engagement across all channels."
+            },
+            {
+                number: 35,
+                question: "Cloud Kicks wants to be able to build a segment of customers who have visited its website within the previous 7 days.",
+                options: [
+                    "Last Number of Days",
+                    "Next Number of Days",
+                    "Greater than Last Number of Days",
+                    "Is Between",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "The 'Last Number of Days' filter operator on the EngagementDate field is the correct choice for finding customers who visited within the previous 7 days. This operator looks backward from the current date by the specified number of days, which is exactly what's needed for this use case."
+            },
+            {
+                number: 36,
+                question: "A consultant is discussing the benefits of Data Cloud with a customer that has multiple disjointed data sources.",
+                options: [
+                    "Master Data Management",
+                    "Data Harmonization",
+                    "Data Marketplace",
+                    "Unified Profiles",
+                ],
+                correctAnswer: [1, 3],
+                multipleChoice: true,
+                explanation: "Two key functional areas are relevant: (B) Data Harmonization - which brings together data from multiple sources into a standardized format, and (D) Unified Profiles - which creates a single, comprehensive view of each customer by combining data from all sources. These are core Data Cloud capabilities for managing customer data."
+            },
+            {
+                number: 37,
+                question: "Northern Trail Outfitters wants to use some of its Marketing Cloud data in Data Cloud.",
+                options: [
+                    "Email",
+                    "SMS",
+                    "Mobile push",
+                    "CloudPage",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "CloudPages is a Marketing Cloud channel that requires custom integration to bring data into Data Cloud. Unlike Email, SMS, and Mobile Push which have standard connector support, CloudPage data needs to be ingested using custom methods such as API integration or file-based ingestion."
+            },
+            {
+                number: 38,
+                question: "Cloud Kicks plans to do a full deletion of one of its existing data streams and its underlying data lake object (DLO).",
+                options: [
+                    "The data stream must be associated with a data kit.",
+                    "The underlying DLO can be used in a data transform.",
+                    "The data stream can be deleted without implicitly deleting the underlying DLO.",
+                    "The underlying DLO cannot be mapped to a data model object.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "A data stream can be deleted without automatically deleting the underlying Data Lake Object (DLO). The DLO is independent and can exist even after the data stream is removed. This gives flexibility in data management, allowing you to restructure ingestion while preserving the stored data if needed."
+            },
+            {
+                number: 39,
+                question: "A consultant needs to update a field in CRM as soon as a record gets updated in the DMO.",
+                options: [
+                    "Data share target",
+                    "Data actions",
+                    "Rapid segments",
+                    "Streaming data transform",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Data actions are the correct feature for triggering updates to external systems (like CRM) when data changes in Data Cloud. Data actions can be configured to execute immediately when specific conditions are met, enabling real-time synchronization between Data Cloud and CRM."
+            },
+            {
+                number: 40,
+                question: "The Salesforce CRM Connector is configured and the Case object data stream is set up. Subsequently, a new custom field named Business Priority is created on the Case object in Salesforce CRM. However, the new field is not available when trying to add it to the data stream.",
+                options: [
+                    "The Salesforce Data Loader application should be used to perform a bulk upload from a desktop.",
+                    "The Salesforce Integration User is missing Read permissions on the newly created field.",
+                    "After 24 hours when the data stream refreshes, it will automatically include any new fields that were added to the Salesforce CRM.",
+                    "Custom fields on the Case object are not supported for ingesting into Data Cloud.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "When a new field is not available in the data stream, the most common cause is that the Salesforce Integration User (which the connector uses to access data) doesn't have the proper Read permissions on that field. Field-level security must be configured to grant the integration user access to the new custom field."
+            },
+            {
+                number: 41,
+                question: "A retail customer wants to bring customer data from different sources and wants to take advantage of identity resolution so that it can be used in segmentation.",
+                options: [
+                    "Subscriber",
+                    "Unified Individual",
+                    "Individual",
+                    "Unified Contact",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Unified Individual is the correct entity for activation membership when using identity resolution. After identity resolution runs, it creates Unified Individual records that represent the consolidated view of each person across all data sources. These unified records are what should be used for segmentation and activation."
+            },
+            {
+                number: 42,
+                question: "A consultant wants to confirm the identity resolution they just set up.",
+                options: [
+                    "Data Explorer",
+                    "Query API",
+                    "Identity Resolution",
+                    "Data Actions",
+                ],
+                correctAnswer: [0, 2],
+                multipleChoice: true,
+                explanation: "Two features can validate identity resolution: (A) Data Explorer allows you to browse and examine the unified profiles that were created, and (C) Identity Resolution interface itself provides statistics and metrics about the matching and unification process. Both give you visibility into how well the identity resolution is working."
+            },
+            {
+                number: 43,
+                question: "Northern Trail Outfitters (NTO) wants to send a promotional campaign for customers that have purchased within the past 6 months. The consultant created a segment to meet this requirement.",
+                options: [
+                    "Streaming insights",
+                    "Segmentation exclude rules",
+                    "Related attributes",
+                    "Batch transforms",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Segmentation exclude rules are the correct tool to remove recent customers from an existing segment. These rules allow you to refine a segment by excluding individuals who meet certain criteria, in this case, those who made purchases within the last week. This is more efficient than recreating the entire segment."
+            },
+            {
+                number: 44,
+                question: "A retailer wants to unify profiles using Loyalty ID which is different than the unique ID of their customers.",
+                options: [
+                    "Party Identification object",
+                    "Individual object",
+                    "Loyalty Identification object",
+                    "Contact Identification object",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "The Party Identification object is designed to store alternate identifiers for individuals, such as Loyalty IDs, membership numbers, or other non-primary keys. It's the correct place to map Loyalty ID data so it can be used in identity resolution for exact match rules."
+            },
+            {
+                number: 45,
+                question: "Which information is provided in a .csv file when activating to Amazon S3?",
+                options: [
+                    "An audit log showing the user who activated the segment and when it was activated",
+                    "The metadata regarding the segment definition",
+                    "The manifest of origin sources within Data Cloud",
+                    "The activated data payload",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "The .csv file contains the activated data payload - the actual segment member data with the attributes that were selected for activation. This is the core data that gets sent to the destination. The metadata and audit information are in the .json file, not the .csv."
+            },
+            {
+                number: 46,
+                question: "The Data Cloud admin at Northern Trail Outfitters (NTO) wants to be proactively and immediately informed via Slack and email if any of the data streams fail for any reason. If this happens, a case should also be triggered as part of NTO's existing support and triage process, and reflected in its global monitoring dashboard.",
+                options: [
+                    "Data Actions",
+                    "Data Cloud Query Editor",
+                    "Salesforce flows",
+                    "Salesforce reports and dashboards",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Data Actions is the correct feature for this requirement. Data Actions can be configured to trigger when data streams fail and can execute multiple actions including sending Slack notifications, sending emails, creating cases, and updating dashboards. It provides the real-time monitoring and multi-channel alerting that NTO needs."
+            },
+            {
+                number: 47,
+                question: "A Data Cloud customer wants to adjust their identity resolution rules to increase their accuracy of matches. Rather than matching on email address, they want to review a rule that joins their CRM Contacts with their Marketing Contacts, where both the CRM ID as the primary key for Individuals coming from the CRM, and Marketing ID as the Identification name for both.",
+                options: [
+                    "Map the primary key from the two systems to Party Identification, using CRM ID as the Identification name for both.",
+                    "Map the primary key from the two systems to party Identification, using CRM ID as the Identification name for Individuals coming from the CRM, and Marketing ID as the Identification name for Individuals coming from the marketing platform.",
+                    "Create custom matching rules that reference CRM ID as the party-identification name.",
+                    "Create a custom matching rule for an exact match on the Individual ID attribute.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "To properly match records from different systems using their respective IDs, you need to map the primary keys to the Party Identification object with system-specific identification names. This means using CRM ID as the identifier for CRM records and Marketing ID for marketing records. This allows the identity resolution to recognize these IDs as different types of identifiers and match records accordingly."
+            },
+            {
+                number: 48,
+                question: "A consultant is troubleshooting a segment error.",
+                options: [
+                    "Segment is too complex.",
+                    "Segment population count failed.",
+                    "Multiple population counts are in progress.",
+                    "Segments can't be published.",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Using calculated insights instead of nested segments is the solution to the 'Segment is too complex' error. Calculated insights pre-process complex calculations and relationships, simplifying the segment query. When a segment references too many objects or has too many nested levels, moving that logic into calculated insights reduces complexity."
+            },
+            {
+                number: 49,
+                question: "Northern Trail Outfitters is using the Marketing Cloud Starter Data Bundles to bring Marketing Cloud data into Data Cloud.",
+                options: [
+                    "MobileConnect",
+                    "Personalization",
+                    "MobilePush",
+                    "Loyalty Management",
+                ],
+                correctAnswer: [0, 2],
+                multipleChoice: true,
+                explanation: "The Marketing Cloud Starter Data Bundles include MobileConnect (SMS) and MobilePush datasets. These are two of the core Marketing Cloud engagement channels that are included in the starter bundles for easy integration with Data Cloud."
+            },
+            {
+                number: 50,
+                question: "A Data Cloud consultant recently added a new data source and mapped some of the data to a new custom data model object (DMO) that they want to segment on. However, they cannot view the newly created DMO when trying to create a new segment.",
+                options: [
+                    "The new DMO is not of category Profile.",
+                    "Segmentation is only supported for the Individual and Unified Individual DMOs.",
+                    "Data has not yet been ingested into the DMO.",
+                    "The new DMO does not have a relationship to the Individual DMO.",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "For a DMO to be available for segmentation, it must be in the Profile category. DMOs are categorized (Profile, Engagement, Other), and only Profile category DMOs can be used as the basis for creating segments. If the DMO was created in a different category, it won't appear in segment builder."
+            },
+            {
+                number: 51,
+                question: "A customer notices that their consolidation rate is low across their account unification. They have mapped Account to the Individual and Contact Point Email DMOs.",
+                options: [
+                    "Update their account address details in the data source.",
+                    "Increase the number of matching rules.",
+                    "Disable the Individual Identity ruleset.",
+                    "Change reconciliation rules to Most Occurring.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Increasing the number of matching rules provides more opportunities for the system to find matches between records, which improves the consolidation rate. With more criteria for matching (such as adding phone number, address, or other attributes to the existing rules), more records can be successfully unified."
+            },
+            {
+                number: 52,
+                question: "Northern Trail Outfitters has the following customer data to ingest into Data Cloud and use for segmentation:\n1. Propensity to purchase\n2. Has active membership\n3. Work email address",
+                options: [
+                    "Number, Text, URL",
+                    "Percent, Boolean, Email",
+                    "Number, Boolean, Text",
+                    "Percent, Number, Email",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "The correct data types are: Number for 'Propensity to purchase' (a numerical score or percentage value), Boolean for 'Has active membership' (true/false), and Text for 'Work email address' (email addresses are stored as text). These types align with how the data would be used in segmentation."
+            },
+            {
+                number: 53,
+                question: "What is Data Cloud's primary value to customers?",
+                options: [
+                    "To create personalized campaigns by listening, understanding, and acting on customer behavior",
+                    "To connect all systems with a golden record",
+                    "To create a single source of truth for all anonymous data",
+                    "To provide a unified view of a customer and their related data",
+                ],
+                correctAnswer: 3,
+                multipleChoice: false,
+                explanation: "Data Cloud's primary value proposition is providing a unified view of customers and their related data. By bringing together data from multiple sources, harmonizing it, and creating unified profiles through identity resolution, Data Cloud gives organizations a complete, 360-degree view of each customer that can be used for personalization, segmentation, and activation."
+            },
+            {
+                number: 54,
+                question: "A customer has a calculated insight about lifetime value.",
+                options: [
+                    "Existing measures can be removed.",
+                    "New dimensions can be added.",
+                    "Existing dimensions can be removed.",
+                    "New measures can be added.",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "When modifying an existing calculated insight, new dimensions can be added without breaking the insight. Dimensions provide additional ways to slice and analyze the data. However, removing existing measures or dimensions, or adding new measures, could affect dependent segments or activations and requires more careful consideration."
+            },
+            {
+                number: 55,
+                question: "A customer notices that their consolidation rate has recently increased. They contact the consultant to ask why.",
+                options: [
+                    "Identity resolution rules have been added to the ruleset to increase the number of matched profiles.",
+                    "New data sources have been added to Data Cloud that largely overlap with the existing profiles.",
+                    "Duplicates have been removed from source system data streams.",
+                    "Identity resolution rules have been removed to reduce the number of matched profiles.",
+                ],
+                correctAnswer: [0, 1],
+                multipleChoice: true,
+                explanation: "Two factors increase consolidation rate: (A) Adding more identity resolution rules creates more matching opportunities, allowing more records to be unified together, and (B) Adding new data sources that overlap with existing profiles means more records are being matched to existing profiles rather than creating new ones. Both scenarios result in a higher consolidation rate."
+            },
+            {
+                number: 56,
+                question: "Which tool allows users to visualize and analyze unified customer data in Data Cloud?",
+                options: [
+                    "Heroku",
+                    "Tableau",
+                    "Intelligence Reports Advanced",
+                    "Salesforce CLI",
+                ],
+                correctAnswer: 1,
+                multipleChoice: false,
+                explanation: "Tableau is the primary tool for visualizing and analyzing unified customer data from Data Cloud. Data Cloud has native integration with Tableau, allowing users to connect directly to Data Cloud data and create rich visualizations, dashboards, and analytics on their customer data."
+            },
+            {
+                number: 57,
+                question: "An organization wants to enable users with the ability to identify and select text attributes from a picklist of options.",
+                options: [
+                    "Value suggestion",
+                    "Data harmonization",
+                    "Transformation formulas",
+                    "Global picklists",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Value suggestion is the Data Cloud feature that enables users to see and select from a list of possible values when building segments. When enabled on an attribute, it provides a picklist of available values, making segmentation easier and reducing errors. This feature is configured at the DMO level."
+            },
+            {
+                number: 58,
+                question: "A customer creates a large segment of customers that placed orders in the last 30 days, and adds related attributes from the Sales Order DMO to the activation. Upon checking the activation in Marketing Cloud, they notice it contains orders that are older than 30 days.",
+                options: [
+                    "Use data graphs that contain only 30 days of data.",
+                    "Apply a data space filter to exclude orders older than 30 days.",
+                    "Apply a filter to Purchase Order Date to exclude orders older than 30 days.",
+                    "Use SQL in Marketing Cloud Engagement to remove orders older than 30 days.",
+                ],
+                correctAnswer: 2,
+                multipleChoice: false,
+                explanation: "The issue is that while the segment filters for individuals who placed orders in the last 30 days, when related attributes are added, ALL orders for those individuals are included, not just recent ones. To fix this, you need to apply a filter on Purchase Order Date in the related attributes section to only include orders from the last 30 days."
+            },
+            {
+                number: 59,
+                question: "A company stores customer data in Marketing Cloud and uses the Marketing Cloud Connector to ingest data into Data Cloud.",
+                options: [
+                    "Through Consent API",
+                    "On the individual data profile in Data Cloud",
+                    "In Marketing Cloud settings",
+                    "In Data Cloud settings",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Data deletion or right to be forgotten requests should be submitted through the Consent API. The Consent API is specifically designed to handle privacy-related requests including data deletion in a compliant manner. This is the proper channel for processing GDPR and other privacy regulation requests."
+            },
+            {
+                number: 60,
+                question: "Luxury Retailers created a segment targeting high value customers that it activates through Marketing Cloud for email communication. The company notices that the activated count is smaller than the segment count.",
+                options: [
+                    "Data Cloud enforces the presence of Contact Point for Marketing Cloud activations. If the individual does not have a related Contact Point, it will not be activated.",
+                    "Marketing Cloud activations apply a frequency cap and limit the number of records that can be sent in an activation.",
+                    "Marketing Cloud activations automatically suppress individuals who are unsubscribed and have not opened an email in the last six months.",
+                    "Marketing Cloud activations only activate those individuals that already exist in Marketing Cloud. They do not allow activation of new records.",
+                ],
+                correctAnswer: 0,
+                multipleChoice: false,
+                explanation: "Data Cloud requires a Contact Point (email address) to activate individuals to Marketing Cloud. If an individual in the segment doesn't have an associated email address in the Contact Point Email DMO, they cannot be activated to Marketing Cloud for email campaigns. This is why the activated count can be lower than the segment count."
+            }
+        ];
+
+        var currentMode = null;
+        var userAnswers = {};
+        var answeredCount = 0;
+        var timerInterval = null;
+        var timeRemaining = 105 * 60;
+        
+        function selectMode(mode) {
+            currentMode = mode;
+            document.getElementById('practiceCard').classList.remove('selected');
+            document.getElementById('examCard').classList.remove('selected');
+            
+            if (mode === 'practice') {
+                document.getElementById('practiceCard').classList.add('selected');
+                document.getElementById('startBtn').textContent = '🚀 Start Practice Mode';
+            } else {
+                document.getElementById('examCard').classList.add('selected');
+                document.getElementById('startBtn').textContent = '🚀 Start Exam Mode';
+            }
+            
+            document.getElementById('startBtn').disabled = false;
+        }
+        
+        function startExam() {
+            if (!currentMode) return;
+            
+            document.getElementById('modeSelection').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            
+            var modeBadge = document.getElementById('modeBadge');
+            if (currentMode === 'practice') {
+                modeBadge.textContent = '📚 Practice Mode';
+                modeBadge.className = 'mode-badge practice';
+            } else {
+                modeBadge.textContent = '⏱️ Exam Mode';
+                modeBadge.className = 'mode-badge exam';
+                document.getElementById('timerContainer').classList.remove('hidden');
+                startTimer();
+            }
+            
+            renderQuestions();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+        
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏰ Time is up! Your exam will be submitted automatically.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            var minutes = Math.floor(timeRemaining / 60);
+            var seconds = timeRemaining % 60;
+            var display = minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+            
+            var timerElement = document.getElementById('timer');
+            timerElement.textContent = display;
+            
+            timerElement.classList.remove('warning', 'danger');
+            if (timeRemaining <= 300) {
+                timerElement.classList.add('danger');
+            } else if (timeRemaining <= 900) {
+                timerElement.classList.add('warning');
+            }
+        }
+        
+        function renderQuestions() {
+            var content = document.getElementById('examContent');
+            content.innerHTML = '';
+            
+            for (var index = 0; index < questions.length; index++) {
+                var q = questions[index];
+                var card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = 'question-' + index;
+                
+                var optionsHTML = '';
+                for (var i = 0; i < q.options.length; i++) {
+                    var opt = q.options[i];
+                    optionsHTML += '<div class="option">';
+                    optionsHTML += '<input type="' + (q.multipleChoice ? 'checkbox' : 'radio') + '" ';
+                    optionsHTML += 'name="q' + index + '" ';
+                    optionsHTML += 'value="' + i + '" ';
+                    optionsHTML += 'id="q' + index + '-' + i + '" ';
+                    optionsHTML += 'onchange="handleAnswer(' + index + ', ' + i + ', ' + q.multipleChoice + ')">';
+                    optionsHTML += '<label for="q' + index + '-' + i + '">' + opt + '</label>';
+                    optionsHTML += '</div>';
+                }
+                
+                card.innerHTML = '<div class="question-header">' +
+                    '<div class="question-number">Q' + q.number + '</div>' +
+                    '<div class="question-text">' + q.question + '</div>' +
+                    '</div>' +
+                    '<div class="options" id="options-' + index + '">' + optionsHTML + '</div>' +
+                    '<div class="explanation" id="exp-' + index + '">' +
+                    '<div class="explanation-title">💡 Explanation</div>' +
+                    '<div class="explanation-text">' + q.explanation + '</div>' +
+                    '</div>';
+                
+                content.appendChild(card);
+            }
+            
+            var submitBtn = document.createElement('button');
+            submitBtn.className = 'submit-btn';
+            submitBtn.textContent = currentMode === 'practice' ? '✅ Finish Practice' : '📤 Submit Exam';
+            submitBtn.onclick = submitExam;
+            content.appendChild(submitBtn);
+        }
+        
+        function handleAnswer(qIndex, optIndex, isMultiple) {
+            if (isMultiple) {
+                var checked = [];
+                var inputs = document.querySelectorAll('input[name="q' + qIndex + '"]:checked');
+                for (var i = 0; i < inputs.length; i++) {
+                    checked.push(parseInt(inputs[i].value));
+                }
+                userAnswers[qIndex] = checked;
+            } else {
+                userAnswers[qIndex] = optIndex;
+            }
+            
+            updateProgress();
+            
+            if (currentMode === 'practice') {
+                setTimeout(function() { checkAnswer(qIndex); }, 100);
+            }
+        }
+        
+        function checkAnswer(index) {
+            var question = questions[index];
+            var card = document.getElementById('question-' + index);
+            var options = card.querySelectorAll('.option');
+            var explanation = document.getElementById('exp-' + index);
+            
+            var userAnswer = userAnswers[index];
+            var correctAnswer = question.correctAnswer;
+            
+            for (var i = 0; i < options.length; i++) {
+                var opt = options[i];
+                opt.classList.remove('correct', 'incorrect', 'correct-answer');
+                
+                var isCorrect, isSelected;
+                
+                if (question.multipleChoice) {
+                    isCorrect = correctAnswer.indexOf(i) !== -1;
+                    isSelected = userAnswer && userAnswer.indexOf(i) !== -1;
+                } else {
+                    isCorrect = correctAnswer === i;
+                    isSelected = userAnswer === i;
+                }
+                
+                if (isCorrect) {
+                    opt.classList.add('correct-answer');
+                }
+                
+                if (isSelected) {
+                    opt.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            }
+            
+            explanation.classList.add('show');
+            card.classList.add('answered');
+        }
+        
+        function updateProgress() {
+            answeredCount = Object.keys(userAnswers).length;
+            var progressPercent = Math.round((answeredCount / questions.length) * 100);
+            document.getElementById('answeredCount').textContent = answeredCount;
+            document.getElementById('progressPercent').textContent = progressPercent + '%';
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+        }
+        
+        function submitExam() {
+            if (answeredCount < questions.length) {
+                if (!confirm("You've answered " + answeredCount + "/" + questions.length + " questions. Submit anyway?")) {
+                    return;
+                }
+            }
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            var correctCount = 0;
+            for (var i = 0; i < questions.length; i++) {
+                var q = questions[i];
+                var userAnswer = userAnswers[i];
+                var correctAnswer = q.correctAnswer;
+                
+                if (q.multipleChoice) {
+                    var ua = userAnswer || [];
+                    if (ua.length === correctAnswer.length) {
+                        var allMatch = true;
+                        for (var j = 0; j < ua.length; j++) {
+                            if (correctAnswer.indexOf(ua[j]) === -1) {
+                                allMatch = false;
+                                break;
+                            }
+                        }
+                        if (allMatch) correctCount++;
+                    }
+                } else {
+                    if (userAnswer === correctAnswer) {
+                        correctCount++;
+                    }
+                }
+            }
+            
+            var scorePercent = Math.round((correctCount / questions.length) * 100);
+            var passed = scorePercent >= 65;
+            
+            document.getElementById('finalScore').textContent = scorePercent;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = questions.length - correctCount;
+            
+            if (currentMode === 'exam') {
+                var timeUsed = 105 * 60 - timeRemaining;
+                var mins = Math.floor(timeUsed / 60);
+                var secs = timeUsed % 60;
+                document.getElementById('timeUsed').classList.remove('hidden');
+                document.getElementById('timeUsedValue').textContent = mins + 'm ' + secs + 's';
+            }
+            
+            var scoreCircle = document.getElementById('scoreCircle');
+            var resultTitle = document.getElementById('resultTitle');
+            var passFailMessage = document.getElementById('passFailMessage');
+            
+            if (passed) {
+                scoreCircle.className = 'score-circle pass';
+                resultTitle.textContent = '🎉 Congratulations! You Passed!';
+                passFailMessage.innerHTML = '<strong style="color: #28a745;">✅ Passing score achieved (65%+)</strong>';
+            } else {
+                scoreCircle.className = 'score-circle fail';
+                resultTitle.textContent = '📚 Keep Studying!';
+                passFailMessage.innerHTML = '<strong style="color: #dc3545;">❌ You need 65% to pass. Review the explanations!</strong>';
+            }
+            
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+        
+        function reviewAnswers() {
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            
+            for (var i = 0; i < questions.length; i++) {
+                checkAnswer(i);
+            }
+            
+            window.scrollTo(0, 0);
+        }
+        
+        function restartExam() {
+            userAnswers = {};
+            answeredCount = 0;
+            timeRemaining = 105 * 60;
+            
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('modeSelection').classList.remove('hidden');
+            document.getElementById('timerContainer').classList.add('hidden');
+            document.getElementById('timeUsed').classList.add('hidden');
+            
+            currentMode = null;
+            document.getElementById('practiceCard').classList.remove('selected');
+            document.getElementById('examCard').classList.remove('selected');
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('startBtn').textContent = '← Select a mode above to begin';
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
